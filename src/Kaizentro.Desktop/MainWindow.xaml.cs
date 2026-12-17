@@ -82,8 +82,8 @@ public partial class MainWindow : Window
                 return;
             }
 
-            RememberRouting(import.Material, import.Demand, import.WorkCenters, import.Operations);
             var map = _analysisService.BuildCurrentState(import.Material, import.Demand, import.WorkCenters, import.Operations);
+            RememberRouting(import.Material, import.Demand, import.WorkCenters, import.Operations);
             var issueText = import.HasIssues
                 ? $" Loaded with {import.Issues.Count} validation note(s). First: {import.Issues[0].Message}"
                 : " Loaded with no validation issues.";
