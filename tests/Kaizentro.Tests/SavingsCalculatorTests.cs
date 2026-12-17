@@ -1,5 +1,6 @@
 using Kaizentro.Application;
 using Kaizentro.Domain;
+using System.Text.Json;
 using Xunit;
 
 namespace Kaizentro.Tests;
@@ -58,6 +59,16 @@ public sealed class SavingsCalculatorTests
         var result = SavingsCalculator.Calculate(Labor() with { EventsPerDay = null, Realized = evidence });
         Assert.Null(result.ProjectedAnnualAmount);
         Assert.Equal(evidence, result.VerifiedRealized);
+    }
+
+    [Fact]
+    public void RealizedJson_RequiresAmountButAcceptsExplicitZero()
+    {
+        const string missingAmount = """{"PeriodStart":"2026-01-01","PeriodEnd":"2026-01-31","VerifiedBy":"Controller","EvidenceReference":"GL-123"}""";
+        const string zeroAmount = """{"Amount":0,"PeriodStart":"2026-01-01","PeriodEnd":"2026-01-31","VerifiedBy":"Controller","EvidenceReference":"GL-123"}""";
+
+        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<RealizedSavingsEvidence>(missingAmount));
+        Assert.Equal(0m, JsonSerializer.Deserialize<RealizedSavingsEvidence>(zeroAmount)!.Amount);
     }
 
     [Fact]

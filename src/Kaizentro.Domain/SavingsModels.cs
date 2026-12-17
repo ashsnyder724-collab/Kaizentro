@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Kaizentro.Domain;
 
 public enum SavingsBasis { LaborCapacity, Scrap, ThroughputContribution }
@@ -28,7 +30,7 @@ public sealed record SavingsInput
 
 // Actual reconciled benefit for a closed observation period; never annualized.
 public sealed record RealizedSavingsEvidence(
-    decimal Amount, DateOnly PeriodStart, DateOnly PeriodEnd,
+    [property: JsonRequired] decimal Amount, DateOnly PeriodStart, DateOnly PeriodEnd,
     string VerifiedBy, string EvidenceReference);
 
 public sealed record SavingsAssessment(
